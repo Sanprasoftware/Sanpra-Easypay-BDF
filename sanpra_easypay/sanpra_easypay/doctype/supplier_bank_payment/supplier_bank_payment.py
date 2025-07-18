@@ -57,7 +57,7 @@ class SupplierBankPayment(Document):
 			beneficiary_str+=str(i.get("paid_amount",""))+"|"
 			beneficiary_str+=str(i.get("paid_to_account_currency","")+"|")
 			beneficiary_str+=str(i.get("remark","Remark")+"|")	
-			beneficiary_str+=str(ifsc_code+"|") if is_wib else "NFT|"
+			beneficiary_str+=str("ICIC0000011"+"|") if is_wib else "NFT|"
 			beneficiary_str+="WIB^" if is_wib else str(ifsc_code+"^")
 
 			self.append("payment_entry_details", {
