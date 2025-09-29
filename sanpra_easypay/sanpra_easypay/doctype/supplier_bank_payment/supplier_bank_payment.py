@@ -7,11 +7,13 @@ import requests
 from Crypto.Cipher import AES, PKCS1_v1_5
 from Crypto.PublicKey import RSA
 from Crypto.Util.Padding import pad, unpad
-import frappe
+import frappe  
 from datetime import datetime
 from frappe import _
 import os
 from frappe.model.document import Document
+from frappe.utils import money_in_words
+
 
 
 current_path = os.path.dirname(os.path.abspath(__file__))
@@ -61,6 +63,8 @@ def decrypt_data(encrypted_data, encrypted_key):
 
     return plaintext.decode("utf-8")
 class SupplierBankPayment(Document):
+
+		
 	def before_cancel(self):
 		frappe.throw("Cannot Cancel because Transaction already")
 	def before_submit(self):
@@ -79,7 +83,7 @@ class SupplierBankPayment(Document):
 					frappe.throw("Paid Amount cannot be greater than payable amount")
 		self.total_payee_count = len(self.get("payment_entry_details",{"make_payment":1}))
 		self.total_payee_amount = sum(i.get("paid_amount",0) for i in self.get("payment_entry_details",{"make_payment":1}))
-	
+		self.amount_in_words = money_in_words(self.total_payee_amount)
 	@frappe.whitelist()
 	def validate(self):
 		if not self.get("payment_entry_details"):
@@ -92,7 +96,8 @@ class SupplierBankPayment(Document):
 		header_str = f"FHR|{record_count}|{date}|BDF|{total_amt}|INR|{str(self.account_no)}|0011^MDR|{str(self.account_no)}|0011|BDF|{total_amt}|INR|BDF|ICIC0000011|WIB^"
 		self.header_string = header_str
 		self.final_string = header_str + "".join([i.beneficiary_string for i in self.get("payment_entry_details") if i.make_payment == 1])
-		
+	
+
 	@frappe.whitelist()
 	def get_pe_details(self):
 		if self.party:
@@ -100,7 +105,7 @@ class SupplierBankPayment(Document):
 		else:
 			filters = {"posting_date": ["between", [self.from_date, self.to_date]], "payment_type": "Pay","docstatus":0}
 		
-		pe_docs = frappe.get_all("Payment Entry",filters, ["name","posting_date","paid_to","party","party_name","party_type","party_bank_account","paid_to_account_currency","paid_amount","custom_in_process_amount","custom_transferred_amount"])
+		pe_docs = frappe.get_all("Payment Entry",filters, ["name","posting_date","paid_to","party","party_name","party_type","party_bank_account","paid_to_account_currency","paid_amount","custom_in_process_amount","custom_transferred_amount"], order_by="paid_amount desc")
 		if not pe_docs:
 			frappe.msgprint("No Data Found")
 		
@@ -439,6 +444,10 @@ def check_payment_status():
 			sbp_doc.total_payment_success_amount = sum(i.get("paid_amount",0) for i in sbp_doc.get("payment_entry_details",{"transaction_remark":"Payment Success"}))
 			# frappe.throw(f'{len(sbp_doc.get("Payment_entry_details",{"transaction_remark":"Payment Success"}))} {sum(i.get("paid_amount",0) for i in sbp_doc.get("Payment_entry_details",{"transaction_remark":"Payment Success"}))}')
 			sbp_doc.save()
+
+
+
+
 
 
     

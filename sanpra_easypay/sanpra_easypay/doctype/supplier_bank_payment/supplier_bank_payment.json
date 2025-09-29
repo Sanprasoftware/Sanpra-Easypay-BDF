@@ -24,11 +24,10 @@
   "amended_from",
   "section_break_vfzg",
   "total_payee_count",
-  "column_break_dvsh",
   "total_payee_amount",
+  "amount_in_words",
   "column_break_wzyy",
   "total_payment_succees_count",
-  "column_break_qdey",
   "total_payment_success_amount",
   "api_logs_tab",
   "otp_api_log_details",
@@ -197,13 +196,10 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_dvsh",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "total_payee_amount",
    "fieldtype": "Float",
-   "label": "Total Payee Amount"
+   "label": "Total Payee Amount",
+   "read_only": 1
   },
   {
    "allow_on_submit": 1,
@@ -217,14 +213,16 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "column_break_qdey",
-   "fieldtype": "Column Break"
+   "fieldname": "amount_in_words",
+   "fieldtype": "Small Text",
+   "label": "Amount In Words",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-22 18:33:28.638738",
+ "modified": "2025-09-26 17:25:13.810146",
  "modified_by": "Administrator",
  "module": "Sanpra Easypay",
  "name": "Supplier Bank Payment",
@@ -247,6 +245,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

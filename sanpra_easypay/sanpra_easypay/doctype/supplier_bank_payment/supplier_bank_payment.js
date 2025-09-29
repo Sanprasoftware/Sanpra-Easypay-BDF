@@ -10,7 +10,7 @@ frappe.ui.form.on("Supplier Bank Payment", {
             })
             frm.refresh_fields()    
      }
-    },
+    },  
 	async get_payment_entries(frm) {
         frm.clear_table("payment_entry_details")
         if(frm.doc.from_date && frm.doc.to_date){
