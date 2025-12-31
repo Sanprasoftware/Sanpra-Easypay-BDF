@@ -19,9 +19,9 @@ from frappe.utils import money_in_words
 current_path = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_KEY_FILE = os.path.join(current_path, "prod_pub_key.crt")
 PRIVATE_KEY_FILE = os.path.join(current_path, "prod_priv_key.pem")
-OTP_API_URL = "https://apibankingone.icicibank.com/api/Corporate/CIB/v1/Create"
-PAYMENT_API_URL = "https://apibankingone.icicibank.com/api/v1/cibbulkpayment/bulkPayment"
-REVERSE_PAYMENT_URL = "https://apibankingone.icicibank.com/api/v1/ReverseMis"
+OTP_API_URL = "https://apibankingone.icici.bank.in/api/Corporate/CIB/v1/Create"
+PAYMENT_API_URL = "https://apibankingone.icici.bank.in/api/v1/cibbulkpayment/bulkPayment"
+REVERSE_PAYMENT_URL = "https://apibankingone.icici.bank.in/api/v1/ReverseMis"
 API_KEY = "XMEJXRZwBBa80zv06iVURuMaT3GcF66Y"
 SESSION_KEY = os.urandom(16)
 IV = os.urandom(16)
