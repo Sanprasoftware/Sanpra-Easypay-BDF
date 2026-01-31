@@ -11,7 +11,7 @@ current_path = os.path.dirname(os.path.abspath(__file__))
 
 PUBLIC_KEY_FILE = os.path.join(current_path, "server.crt") 
 PRIVATE_KEY_FILE = os.path.join(current_path, "pri_key.pem") 
-REVERSE_PAYMENT_URL = "https://apibankingonesandbox.icicibank.com/api/v1/ReverseMis"
+REVERSE_PAYMENT_URL = "https://apibankingonesandbox.icici.bank.in/api/v1/ReverseMis"
 API_KEY = "SHUyF6MtXmvgtW1OnsWS6VWt1nAu4J2e"
 
 def check_payment_status(file_seq_no):
