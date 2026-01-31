@@ -10,7 +10,7 @@ import os
 current_path = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_KEY_FILE = os.path.join(current_path, "server.crt") 
 PRIVATE_KEY_FILE = os.path.join(current_path, "pri_key.pem") 
-API_URL = "https://apibankingonesandbox.icicibank.com/api/Corporate/CIB/v1/Create"
+API_URL = "https://apibankingonesandbox.icici.bank.in/api/Corporate/CIB/v1/Create"
 # API_URL = "https://apibankingonesandbox.icicibank.com/api/v1/cibbulkpayment/bulkPayment"
 API_KEY = "SHUyF6MtXmvgtW1OnsWS6VWt1nAu4J2e"
 #    Run the main function
