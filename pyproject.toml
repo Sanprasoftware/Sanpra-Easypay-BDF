@@ -1,20 +1,16 @@
 [project]
 name = "sanpra_easypay"
-authors = [
-    { name = "Sanpra Software Solutions", email = "sanprasoftwares@gmail.com"}
-]
+version = "0.0.1"
 description = "Payments on your fingertips"
+authors = [
+  { name = "Sanpra Software Solutions", email = "sanprasoftwares@gmail.com" }
+]
 requires-python = ">=3.10"
 readme = "README.md"
-dynamic = ["version"]
-dependencies = [
-    # "frappe~=15.0.0" # Installed and managed by bench.
-]
+dependencies = []
 
-[build-system]
-requires = ["flit_core >=3.4,<4"]
-build-backend = "flit_core.buildapi"
+[tool.frappe]
+app_name = "sanpra_easypay"
 
-# These dependencies are only installed when developer mode is enabled
-[tool.bench.dev-dependencies]
-# package_name = "~=1.1.0"
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
