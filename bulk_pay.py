@@ -7,7 +7,7 @@ from Crypto.Util.Padding import pad, unpad
 # import frappe
 import os
 
-API_URL = "https://apibankingonesandbox.icicibank.com/api/v1/cibbulkpayment/bulkPayment"
+API_URL = "https://apibankingonesandbox.icici.bank.in/api/v1/cibbulkpayment/bulkPayment"
 API_KEY = "SHUyF6MtXmvgtW1OnsWS6VWt1nAu4J2e"
 current_path = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_KEY_FILE = os.path.join(current_path, "server.crt") 

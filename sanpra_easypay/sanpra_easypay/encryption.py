@@ -132,9 +132,9 @@ current_path = os.path.dirname(os.path.abspath(__file__))
 
 PUBLIC_KEY_FILE = os.path.join(current_path, "server.crt") 
 PRIVATE_KEY_FILE = os.path.join(current_path, "pri_key.pem") 
-OTP_API_URL = "https://apibankingonesandbox.icicibank.com/api/Corporate/CIB/v1/Create"
-PAYMENT_API_URL = "https://apibankingonesandbox.icicibank.com/api/v1/cibbulkpayment/bulkPayment"
-REVERSE_PAYMENT_URL = "https://apibankingonesandbox.icicibank.com/api/v1/ReverseMis"
+OTP_API_URL = "https://apibankingonesandbox.icici.bank.in/api/Corporate/CIB/v1/Create"
+PAYMENT_API_URL = "https://apibankingonesandbox.icici.bank.in/api/v1/cibbulkpayment/bulkPayment"
+REVERSE_PAYMENT_URL = "https://apibankingonesandbox.icici.bank.in/api/v1/ReverseMis"
 API_KEY = "SHUyF6MtXmvgtW1OnsWS6VWt1nAu4J2e"
 
 
